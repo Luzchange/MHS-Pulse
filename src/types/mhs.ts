@@ -52,7 +52,45 @@ export type ActiveView =
   | 'schedule'
   | 'simulator'
   | 'audit'
+  | 'feedback'
   | 'settings';
+
+export type FeedbackCategory =
+  | 'Bug / Glitch'
+  | 'Wish-List Feature'
+  | 'DHA Policy / Rule Update'
+  | 'UI / Usability'
+  | 'CSV Import Issue';
+
+export type FeedbackUserRole =
+  | 'GPM / 4A0'
+  | 'MD/DO / Flight Surgeon'
+  | 'PA/NP'
+  | 'Med Tech / 4N0 / 68W / HM'
+  | 'Commander / Leadership';
+
+export type FeedbackPriority = 'Low' | 'Medium' | 'High — Blocks Workflow';
+
+export type FeedbackStatus =
+  | 'New'
+  | 'Under Review'
+  | 'Planned'
+  | 'In Pilot'
+  | 'Completed';
+
+export interface FeedbackItem {
+  id: string;
+  title: string;
+  description: string;
+  category: FeedbackCategory;
+  serviceBranchMtf: string;
+  userRole: FeedbackUserRole;
+  priority: FeedbackPriority;
+  status: FeedbackStatus;
+  votes: number;
+  hasUpvoted: boolean;
+  createdAt: string;
+}
 
 /**
  * Zero PHI / PII anonymized appointment & duty slot model.
@@ -219,6 +257,7 @@ export interface AppState {
   lobbyOverrunVarianceMin: number;
   readinessSurge: ReadinessSurgeConfig;
   dataHygiene: DataHygieneSummary;
+  feedbackItems: FeedbackItem[];
   providers: Provider[];
   slots: AnonymizedSlot[];
   policy: PolicyConfig;

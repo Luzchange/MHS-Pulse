@@ -1,7 +1,7 @@
 {
   "name": "mhs-pulse",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "MHS Pulse — Joint DHA Provider Scheduling & Access-to-Care (ATC) Optimization Platform",
   "author": "MHS Pulse Team",
   "main": "electron/main.cjs",

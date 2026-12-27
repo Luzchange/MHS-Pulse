@@ -1,6 +1,7 @@
 import {
   AnonymizedSlot,
   DayOfWeek,
+  FeedbackItem,
   Provider,
   SlotStatus,
   SlotType,
@@ -16,6 +17,79 @@ import {
 } from './dhaConfig';
 
 export const SEED_FACILITY_NAME = 'Joint Base Andrews–Walter Reed Annex (JMTF-Alpha)';
+
+export const SEED_FEEDBACK_ITEMS: FeedbackItem[] = [
+  {
+    id: 'fb-101',
+    title: 'Add Behavioral Health (BHOP) 45-min Intake Template Preset',
+    description:
+      'Primary Care Behavioral Health consultants need a dedicated 45-min initial intake and 30-min warm-handoff slot preset with cognitive load weight 1.6.',
+    category: 'Wish-List Feature',
+    serviceBranchMtf: 'Air Force · Family Health',
+    userRole: 'GPM / 4A0',
+    priority: 'High — Blocks Workflow',
+    status: 'Planned',
+    votes: 14,
+    hasUpvoted: false,
+    createdAt: '2026-12-21T14:20:00Z',
+  },
+  {
+    id: 'fb-102',
+    title: 'Auto-flag AF Form 469 / LIMDU Review Backlogs in Audit Center',
+    description:
+      'When Flight Surgeons have <3 hrs/wk of Admin/Charting, surface a specific reminder for overdue AF Form 469 mobility profile and flight waiver reviews.',
+    category: 'DHA Policy / Rule Update',
+    serviceBranchMtf: 'Air Force · Flight Medicine',
+    userRole: 'MD/DO / Flight Surgeon',
+    priority: 'Medium',
+    status: 'In Pilot',
+    votes: 11,
+    hasUpvoted: false,
+    createdAt: '2026-12-23T09:15:00Z',
+  },
+  {
+    id: 'fb-103',
+    title: 'Multi-Month Discern CSV Comparison for Seasonal PCS Trends',
+    description:
+      'Allow uploading two anonymized Discern CSV exports (e.g., May vs. July PCS peak) to compare Acute 24h and Routine 7d wait drift side by side.',
+    category: 'CSV Import Issue',
+    serviceBranchMtf: 'Army · Entire MTF / Wing',
+    userRole: 'Commander / Leadership',
+    priority: 'Medium',
+    status: 'Under Review',
+    votes: 9,
+    hasUpvoted: false,
+    createdAt: '2026-12-24T16:40:00Z',
+  },
+  {
+    id: 'fb-104',
+    title: 'Quick-Swap Weekend Sick-Call & Corpsman Coverage Blocks',
+    description:
+      'In Extended/Sat mode, let Med Techs and Navy HMs swap Saturday sick-call coverage blocks between two staff members with one click.',
+    category: 'UI / Usability',
+    serviceBranchMtf: 'Navy/USMC · Pediatrics',
+    userRole: 'Med Tech / 4N0 / 68W / HM',
+    priority: 'Low',
+    status: 'New',
+    votes: 6,
+    hasUpvoted: false,
+    createdAt: '2026-12-26T11:05:00Z',
+  },
+  {
+    id: 'fb-105',
+    title: 'One-Click Print/PDF Commander Stand-Up Brief',
+    description:
+      'Single-page readiness summary showing ATC %, 30-min lobby wait, and top 3 bottlenecks for Wing stand-up.',
+    category: 'Wish-List Feature',
+    serviceBranchMtf: 'Joint MTF · Entire MTF / Wing',
+    userRole: 'Commander / Leadership',
+    priority: 'High — Blocks Workflow',
+    status: 'Completed',
+    votes: 19,
+    hasUpvoted: false,
+    createdAt: '2026-12-18T08:30:00Z',
+  },
+];
 
 export const SEED_PROVIDERS: Provider[] = [
   // Family Health (3 independent providers + 1 Med Tech, 2 exam rooms -> creates peak morning collision demo!)

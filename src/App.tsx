@@ -6,6 +6,7 @@ import {
   FileText,
   Grid,
   LayoutDashboard,
+  MessageSquarePlus,
   Moon,
   RotateCcw,
   Settings,
@@ -22,6 +23,7 @@ import { WingRollupView } from './views/WingRollupView';
 import { ScheduleBuilderView } from './views/ScheduleBuilderView';
 import { SimulatorView } from './views/SimulatorView';
 import { AuditCenterView } from './views/AuditCenterView';
+import { FeedbackView } from './views/FeedbackView';
 import { SettingsView } from './views/SettingsView';
 import { DemoTourModal } from './components/DemoTourModal';
 import { CommanderBriefModal } from './components/CommanderBriefModal';
@@ -47,6 +49,7 @@ const NAV_ITEMS: {
   { id: 'schedule', label: 'Schedule Builder', icon: Calendar },
   { id: 'simulator', label: 'What-If Simulator', icon: Sliders },
   { id: 'audit', label: 'GPM Audit & Brief', icon: ClipboardCheck },
+  { id: 'feedback', label: 'Feedback & Wish List', icon: MessageSquarePlus },
   { id: 'settings', label: 'Settings & Policy', icon: Settings },
 ];
 
@@ -153,6 +156,20 @@ const MhsPulseShell: React.FC = () => {
               <span className="hidden md:inline">Commander Brief</span>
             </button>
 
+            {/* Quick Suggest a Feature Button */}
+            <button
+              onClick={() => setActiveView('feedback')}
+              title="Suggest a Feature or Submit Feedback"
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition-colors ${
+                state.activeView === 'feedback'
+                  ? 'bg-emerald-600 border-emerald-500 text-white'
+                  : 'border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
+              }`}
+            >
+              <MessageSquarePlus className="w-3.5 h-3.5" />
+              <span className="hidden xl:inline">Suggest a Feature</span>
+            </button>
+
             {/* Demo Tour */}
             <button
               onClick={() => setTourOpen(true)}
@@ -228,6 +245,7 @@ const MhsPulseShell: React.FC = () => {
         {state.activeView === 'schedule' && <ScheduleBuilderView />}
         {state.activeView === 'simulator' && <SimulatorView />}
         {state.activeView === 'audit' && <AuditCenterView />}
+        {state.activeView === 'feedback' && <FeedbackView />}
         {state.activeView === 'settings' && <SettingsView />}
       </main>
 

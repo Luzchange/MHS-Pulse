@@ -9,6 +9,11 @@ import {
   ClinicScope,
   DataHygieneSummary,
   DayOfWeek,
+  FeedbackCategory,
+  FeedbackItem,
+  FeedbackPriority,
+  FeedbackStatus,
+  FeedbackUserRole,
   ModalityFilter,
   PolicyConfig,
   ReadinessSurgeConfig,
@@ -24,6 +29,7 @@ import {
 import {
   generateSeedSlots,
   SEED_FACILITY_NAME,
+  SEED_FEEDBACK_ITEMS,
   SEED_PROVIDERS,
 } from '../data/seedData';
 import {
@@ -72,6 +78,7 @@ function createInitialState(): AppState {
       sourceLabel: 'Baseline Synthetic Joint MTF Seed',
       auditedAt: new Date().toISOString(),
     },
+    feedbackItems: SEED_FEEDBACK_ITEMS,
     providers: SEED_PROVIDERS,
     slots: generateSeedSlots(SEED_PROVIDERS),
     policy: DEFAULT_POLICY,
@@ -92,7 +99,12 @@ function loadState(): AppState {
     ) {
       return createInitialState();
     }
-    return parsed;
+    return {
+      ...parsed,
+      feedbackItems: Array.isArray(parsed.feedbackItems)
+        ? parsed.feedbackItems
+        : SEED_FEEDBACK_ITEMS,
+    };
   } catch {
     return createInitialState();
   }
@@ -112,6 +124,18 @@ interface MhsContextValue {
   setReadinessSurge: (updater: ReadinessSurgeConfig | ((prev: ReadinessSurgeConfig) => ReadinessSurgeConfig)) => void;
   clearReadinessSurge: () => void;
   setDataHygiene: (summary: DataHygieneSummary) => void;
+  addFeedbackItem: (input: {
+    title: string;
+    description: string;
+    category: FeedbackCategory;
+    serviceBranchMtf: string;
+    userRole: FeedbackUserRole;
+    priority: FeedbackPriority;
+  }) => void;
+  toggleFeedbackUpvote: (id: string) => void;
+  updateFeedbackStatus: (id: string, status: FeedbackStatus) => void;
+  exportFeedbackJson: () => string;
+  exportFeedbackCsv: () => string;
   // Schedule mutations & Undo/Redo
   beginBatchEdit: () => void;
   updateSlotType: (
@@ -279,6 +303,90 @@ export const MhsProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const setDataHygiene = (dataHygiene: DataHygieneSummary) =>
     setState((s) => ({ ...s, dataHygiene }));
+
+  const addFeedbackItem = (input: {
+    title: string;
+    description: string;
+    category: FeedbackCategory;
+    serviceBranchMtf: string;
+    userRole: FeedbackUserRole;
+    priority: FeedbackPriority;
+  }) => {
+    const newItem: FeedbackItem = {
+      id: `fb-${Date.now()}`,
+      title: input.title.trim(),
+      description: input.description.trim(),
+      category: input.category,
+      serviceBranchMtf: input.serviceBranchMtf.trim() || 'Joint MTF',
+      userRole: input.userRole,
+      priority: input.priority,
+      status: 'New',
+      votes: 1,
+      hasUpvoted: true,
+      createdAt: new Date().toISOString(),
+    };
+    setState((s) => ({
+      ...s,
+      feedbackItems: [newItem, ...s.feedbackItems],
+    }));
+  };
+
+  const toggleFeedbackUpvote = (id: string) => {
+    setState((s) => ({
+      ...s,
+      feedbackItems: s.feedbackItems.map((item) => {
+        if (item.id !== id) return item;
+        const nextUpvoted = !item.hasUpvoted;
+        return {
+          ...item,
+          hasUpvoted: nextUpvoted,
+          votes: Math.max(0, item.votes + (nextUpvoted ? 1 : -1)),
+        };
+      }),
+    }));
+  };
+
+  const updateFeedbackStatus = (id: string, status: FeedbackStatus) => {
+    setState((s) => ({
+      ...s,
+      feedbackItems: s.feedbackItems.map((item) =>
+        item.id === id ? { ...item, status } : item
+      ),
+    }));
+  };
+
+  const exportFeedbackJson = () => JSON.stringify(state.feedbackItems, null, 2);
+
+  const exportFeedbackCsv = () => {
+    const headers = [
+      'id',
+      'title',
+      'category',
+      'service_branch_mtf',
+      'user_role',
+      'priority',
+      'status',
+      'votes',
+      'created_at',
+      'description',
+    ];
+    const esc = (v: string) => `"${v.replace(/"/g, '""')}"`;
+    const rows = state.feedbackItems.map((f) =>
+      [
+        f.id,
+        esc(f.title),
+        esc(f.category),
+        esc(f.serviceBranchMtf),
+        esc(f.userRole),
+        esc(f.priority),
+        esc(f.status),
+        f.votes,
+        f.createdAt,
+        esc(f.description),
+      ].join(',')
+    );
+    return [headers.join(','), ...rows].join('\n');
+  };
 
   const updateSlotType = (
     providerId: string,
@@ -914,6 +1022,11 @@ export const MhsProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setReadinessSurge,
         clearReadinessSurge,
         setDataHygiene,
+        addFeedbackItem,
+        toggleFeedbackUpvote,
+        updateFeedbackStatus,
+        exportFeedbackJson,
+        exportFeedbackCsv,
         beginBatchEdit,
         updateSlotType,
         cloneProviderTemplate,
