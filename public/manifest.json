@@ -1,0 +1,17 @@
+{
+  "name": "MHS Pulse",
+  "short_name": "MHS Pulse",
+  "description": "Joint DHA Provider Scheduling & Access-to-Care (ATC) Optimization Platform",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0F172A",
+  "theme_color": "#0F172A",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

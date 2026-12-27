@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build & Desktop Packaging Outputs
+dist/
+release/
+
+# Logs
+npm-debug.log*
+*.log
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
