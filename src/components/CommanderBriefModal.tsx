@@ -230,7 +230,7 @@ export const CommanderBriefModal: React.FC<CommanderBriefModalProps> = ({
           <div className="pt-2 border-t border-slate-200 dark:border-slate-800 print:border-slate-300 space-y-1.5 text-[10px] text-slate-500">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-semibold">
-                MHS Pulse · Developed by Guru
+                Military Health System — Provider Utilization, Load &amp; Scheduling Engine (MHS Pulse) · Developed by Guru
               </span>
               <span
                 className={`px-2 py-0.5 rounded-full font-semibold border ${

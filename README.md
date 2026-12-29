@@ -1,4 +1,4 @@
-# MHS Pulse — Joint DHA Provider Scheduling & Access-to-Care (ATC) Optimization Platform
+# MHS Pulse — Military Health System Provider Utilization, Load & Scheduling Engine
 
 **MHS Pulse** is a zero-PHI/PII clinical scheduling, capacity analytics, and Access-to-Care (ATC) optimization web application built for **Joint Military Treatment Facilities (MTFs)** across the **Air Force, Army, Navy/USMC, and Space Force**.
 

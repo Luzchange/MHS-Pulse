@@ -1,7 +1,7 @@
 {
   "name": "MHS Pulse",
   "short_name": "MHS Pulse",
-  "description": "Joint DHA Provider Scheduling & Access-to-Care (ATC) Optimization Platform",
+  "description": "Military Health System — Provider Utilization, Load & Scheduling Engine (MHS Pulse)",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0F172A",

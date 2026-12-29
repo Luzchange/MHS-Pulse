@@ -253,7 +253,7 @@ const MhsPulseShell: React.FC = () => {
       <footer className="no-print border-t border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-950/80 py-3.5 px-4 text-center text-[11px] text-slate-500 dark:text-slate-400">
         <div className="max-w-[1400px] mx-auto space-y-1">
           <div className="font-semibold text-slate-700 dark:text-slate-300">
-            MHS Pulse · Developed by <span className="text-sky-600 dark:text-sky-400">Guru</span>
+            Military Health System — Provider Utilization, Load &amp; Scheduling Engine (MHS Pulse) · Developed by <span className="text-sky-600 dark:text-sky-400">Guru</span>
           </div>
           <p className="leading-relaxed">
             <strong>NO PHI / PII:</strong> This application uses strictly anonymized operational slot data for scheduling and capacity modeling—do not enter patient names, SSNs, DODIDs, MRNs, or clinical diagnoses.{' '}
